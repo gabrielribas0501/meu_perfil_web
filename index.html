@@ -1,0 +1,71 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Aluno</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Dados do Aluno</h1>
+
+        <div class="card" id="perfil"></div>
+        <div class="card" id="endereco"></div>
+        <div class="card" id="escolaridade"></div>
+    </div>
+
+    <script>
+        async function carregarDados() {
+            const perfiReq = fetch('http://localhost:3000/meu_perfil');
+
+            const [perfilRes] = await Promise.all([perfiReq]);
+
+            const perfil = await perfilRes.json();
+
+            document.getElementById('perfil').innerHTML = `
+            <h2>Perfil</h2>
+            <p>Nome: ${perfil.nome}</p>
+            <p>Idade: ${perfil.idade}</p>
+        `;
+        }
+        async function carregarEndereco() {
+            const perfiReq = fetch('http://localhost:3000/endereco');
+
+            const [perfilRes] = await Promise.all([perfiReq]);
+
+            const perfil = await perfilRes.json();
+
+            document.getElementById('endereco').innerHTML = `
+            <h2>Endereço</h2>
+            <p>Rua: ${perfil.rua}</p>
+            <p>Bairro: ${perfil.bairro}</p>
+             <p>Cep: ${perfil.cep}</p>
+             <p>UF: ${perfil.uf}</p>
+        `;
+        }
+        async function carregarEscolaridade() {
+            const perfiReq = fetch('http://localhost:3000/escolaridade');
+
+            const [perfilRes] = await Promise.all([perfiReq]);
+
+            const perfil = await perfilRes.json();
+
+            document.getElementById('escolaridade').innerHTML = `
+            <h2>Escolaridade</h2>
+            <p>Escola: ${perfil.escola}</p>
+            <p>Curso: ${perfil.curso}</p>
+             <p>Conclusão: ${perfil.conclusão}</p>
+        `;
+        }
+        carregarDados();
+        carregarEndereco();
+        carregarEscolaridade();
+    </script>
+
+
+</body>
+
+</html>
